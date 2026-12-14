@@ -30,8 +30,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       read-excel-file:
-        specifier: 9.3.17
-        version: 9.3.17
+        specifier: 9.3.24
+        version: 9.3.24
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.6.5
@@ -1082,8 +1082,8 @@ packages:
       picomatch:
         optional: true
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
+  fflate@0.8.4:
+    resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -1308,8 +1308,8 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
-  read-excel-file@9.3.17:
-    resolution: {integrity: sha512-szsrzmxWxNZ1OuXKGBVHbNMmNfTkRmNJZRuBRAQxMh9eTLnhSNXqM6JVUds9in59dMgujBe2gT0kMVb0T8NlSQ==}
+  read-excel-file@9.3.24:
+    resolution: {integrity: sha512-tawhQkK2k5WQ3N/KF/dl9VFWMBb/ILP3CjSbSCCLi7Zk7D/4om1HdaW5H5gu5w4bl92i9powTKHpS4DnMFo3vw==}
     engines: {node: '>=18'}
 
   redent@3.0.0:
@@ -1533,8 +1533,8 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
-  worker-f@0.1.25:
-    resolution: {integrity: sha512-H0JI9LVt7/5He3fR81CrPAOPqKcL/++Ah0C64C9/E9vyj2cLgUta7KT/fidjyGbKm5lqhESt+KCglLlcqNDW9Q==}
+  worker-f@0.1.26:
+    resolution: {integrity: sha512-U4x0Z6qFKcadZjc0HbSxzlWogppygs0U48mRNSaqdAiRBIuItvbiuZmG268SxwGcot8pkhuqNERfVrEcmmGtKg==}
     engines: {node: '>=12'}
 
   xml-name-validator@5.0.0:
@@ -2281,7 +2281,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  fflate@0.8.3: {}
+  fflate@0.8.4: {}
 
   fsevents@2.3.3:
     optional: true
@@ -2471,12 +2471,12 @@ snapshots:
 
   react@19.3.1: {}
 
-  read-excel-file@9.3.17:
+  read-excel-file@9.3.24:
     dependencies:
-      fflate: 0.8.3
+      fflate: 0.8.4
       saxen: 11.2.0
       unzipper-esm: 0.13.3
-      worker-f: 0.1.25
+      worker-f: 0.1.26
 
   redent@3.0.0:
     dependencies:
@@ -2672,7 +2672,7 @@ snapshots:
       siginfo: 2.0.0
       stackback: 0.0.2
 
-  worker-f@0.1.25: {}
+  worker-f@0.1.26: {}
 
   xml-name-validator@5.0.0: {}
 
