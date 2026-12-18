@@ -56,7 +56,7 @@ jobs:
           version: 11.20.0
 
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
         with:
           toolchain: stable
 
@@ -96,6 +96,32 @@ jobs:
             echo "::error::Expected exactly 1 release for tag ${{ github.ref_name }}, found $count. This usually means tauri-action created duplicate draft releases due to concurrent matrix jobs; merge them manually before publishing."
             exit 1
           fi
+
+      - name: Add the release notes to the updater manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          workdir=$(mktemp -d)
+          repo="${{ github.repository }}"
+          tag="${{ github.ref_name }}"
+          gh release view "$tag" --repo "$repo" --json body --jq '.body' > "$workdir/body.md"
+          gh release download "$tag" --repo "$repo" --pattern latest.json --dir "$workdir"
+          python3 - "$workdir/latest.json" "$workdir/body.md" <<'PY'
+          import json
+          import sys
+
+          manifest_path, body_path = sys.argv[1], sys.argv[2]
+          with open(body_path, encoding="utf-8") as body_file:
+              notes = body_file.read().strip()
+          with open(manifest_path, encoding="utf-8") as manifest_file:
+              manifest = json.load(manifest_file)
+          manifest["notes"] = notes
+          with open(manifest_path, "w", encoding="utf-8") as manifest_file:
+              json.dump(manifest, manifest_file, ensure_ascii=False, indent=2)
+              manifest_file.write("\n")
+          PY
+          gh release upload "$tag" "$workdir/latest.json" --repo "$repo" --clobber
 
       - name: Publish the draft release
         env:
